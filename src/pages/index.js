@@ -14,10 +14,6 @@ class BlogIndex extends React.Component {
 
     return (
       <Layout location={this.props.location} title={siteTitle}>
-        <Seo
-          title={siteTitle}
-          keywords={[`blog`, `gatsby`, `javascript`, `react`]}
-        />
         {posts.map(({ node }) => <PostItem key={node.fields.slug} node={node} />)}
         <AdSense />
       </Layout>
@@ -26,6 +22,13 @@ class BlogIndex extends React.Component {
 }
 
 export default BlogIndex
+
+export const Head = ({ data }) => (
+  <Seo
+    title={data.site.siteMetadata.title}
+    keywords={[`blog`, `gatsby`, `javascript`, `react`]}
+  />
+)
 
 export const pageQuery = graphql`
   query {

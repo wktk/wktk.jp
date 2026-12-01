@@ -45,11 +45,6 @@ class BlogPostTemplate extends React.Component {
 
     return (
       <Layout location={this.props.location} title={siteTitle} className="blog-post">
-        <Seo
-          title={post.frontmatter.title}
-          description={post.frontmatter.description || post.excerpt}
-          ogimage={post.frontmatter.ogimage}
-        />
         <article itemScope itemType="https://schema.org/BlogPosting">
           <h1 itemProp="headline">{post.frontmatter.title}</h1>
           <PostMeta post={post}/>
@@ -124,6 +119,17 @@ class BlogPostTemplate extends React.Component {
 }
 
 export default BlogPostTemplate
+
+export const Head = ({ data }) => {
+  const post = data.markdownRemark
+  return (
+    <Seo
+      title={post.frontmatter.title}
+      description={post.frontmatter.description || post.excerpt}
+      ogimage={post.frontmatter.ogimage}
+    />
+  )
+}
 
 export const pageQuery = graphql`
   query BlogPostBySlug($slug: String!) {

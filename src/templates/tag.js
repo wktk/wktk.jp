@@ -15,10 +15,6 @@ class TagPageTemplate extends React.Component {
 
     return (
       <Layout location={this.props.location} title={siteTitle}>
-        <Seo
-          title={`Posts tagged ${tag}`}
-          keywords={[`blog`, `gatsby`, `javascript`, `react`]}
-        />
         <h1>Posts tagged <i>{tag}</i></h1>
         {posts.map(({ node }) => <PostItem key={node.fields.slug} node={node} />)}
         <AdSense />
@@ -28,6 +24,13 @@ class TagPageTemplate extends React.Component {
 }
 
 export default TagPageTemplate
+
+export const Head = ({ pageContext }) => (
+  <Seo
+    title={`Posts tagged ${pageContext.tag}`}
+    keywords={[`blog`, `gatsby`, `javascript`, `react`]}
+  />
+)
 
 export const pageQuery = graphql`
   query PostsByTag($tag: String!) {

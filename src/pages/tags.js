@@ -20,10 +20,6 @@ class TagsIndex extends React.Component {
 
     return (
       <Layout location={this.props.location} title={siteTitle}>
-        <Seo
-          title="All tags"
-          keywords={[`blog`, `gatsby`, `javascript`, `react`]}
-        />
         <Bio />
         <h1>All tags</h1>
         <ul className="tags">
@@ -41,6 +37,13 @@ class TagsIndex extends React.Component {
 }
 
 export default TagsIndex
+
+export const Head = () => (
+  <Seo
+    title="All tags"
+    keywords={[`blog`, `gatsby`, `javascript`, `react`]}
+  />
+)
 
 export const pageQuery = graphql`
   query {
