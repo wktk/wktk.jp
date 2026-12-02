@@ -1,6 +1,6 @@
 deploy:
-	yarn
-	yarn build
+	pnpm install
+	pnpm build
 	@make convert-netlify-redirect-to-firebase
 	firebase deploy
 	@make clean

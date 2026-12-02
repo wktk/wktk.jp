@@ -14,7 +14,7 @@ export default function HTML(props) {
         {props.headComponents}
         <link rel="author" href="http://www.hatena.ne.jp/kw5/" />
         <link rel="prefetch" href="https://platform.twitter.com/widgets.js" as="script" />
-        <link rel="prefetch" href="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-370387876822876" as="script" />
+        <link rel="prefetch" href="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3703878768228760" as="script" />
       </head>
       <body {...props.bodyAttributes}>
         {props.preBodyComponents}

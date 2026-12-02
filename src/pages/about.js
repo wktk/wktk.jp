@@ -14,7 +14,6 @@ const AboutPage = (props) => {
 
   return (
     <Layout location={props.location} title={title}>
-      <Seo title={`About ${author}`} />
       <h1>About {author}</h1>
       <dl>
         <dt>Twitter</dt>
@@ -31,6 +30,10 @@ const AboutPage = (props) => {
 }
 
 export default AboutPage
+
+export const Head = ({ data }) => (
+  <Seo title={`About ${data.site.siteMetadata.author}`} />
+)
 
 export const pageQuery = graphql`
   query {

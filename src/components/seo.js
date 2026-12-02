@@ -1,94 +1,87 @@
 import React from "react"
 import PropTypes from "prop-types"
-import { Helmet } from "react-helmet"
-import { StaticQuery, graphql } from "gatsby"
+import { useStaticQuery, graphql } from "gatsby"
 import { getSrc } from "gatsby-plugin-image"
 
 function Seo({ description, lang, meta, keywords, title, ogimage }) {
+  const data = useStaticQuery(detailsQuery)
+  const { siteMetadata } = data.site
+  const metaDescription = description || siteMetadata.description
+  const image = `${siteMetadata.siteUrl}${ogimage ? ogimage : getSrc(data.avatar)}`
+  const metas = [
+    {
+      name: `description`,
+      content: metaDescription,
+    },
+    {
+      property: `og:title`,
+      content: title,
+    },
+    {
+      property: `og:description`,
+      content: metaDescription,
+    },
+    {
+      property: `og:type`,
+      content: `website`,
+    },
+    {
+      name: `twitter:card`,
+      content: `summary_large_image`,
+    },
+    {
+      name: `twitter:creator`,
+      content: siteMetadata.author,
+    },
+    {
+      name: `twitter:site`,
+      content: siteMetadata.author,
+    },
+    {
+      name: `author`,
+      content: siteMetadata.author,
+    },
+    {
+      name: `twitter:title`,
+      content: title,
+    },
+    {
+      name: `twitter:description`,
+      content: metaDescription,
+    },
+    {
+      property: `og:image`,
+      content: image,
+    },
+    {
+      name: `thumbnail`,
+      content: image,
+    },
+  ]
+    .concat(
+      keywords.length > 0
+        ? {
+            name: `keywords`,
+            content: keywords.join(`, `),
+          }
+        : []
+    )
+    .concat(meta)
+
   return (
-    <StaticQuery
-      query={detailsQuery}
-      render={data => {
-        const metaDescription =
-          description || data.site.siteMetadata.description
-        return (
-          <Helmet
-            htmlAttributes={{
-              lang,
-            }}
-            title={title}
-            titleTemplate={`%s | ${data.site.siteMetadata.title}`}
-            link={[
-              {
-                rel: "alternate",
-                type: "application/rss+xml",
-                href: data.site.siteMetadata.siteUrl + "/rss.xml",
-                title: "RSS2.0",
-              },
-            ]}
-            meta={[
-              {
-                name: `description`,
-                content: metaDescription,
-              },
-              {
-                property: `og:title`,
-                content: title,
-              },
-              {
-                property: `og:description`,
-                content: metaDescription,
-              },
-              {
-                property: `og:type`,
-                content: `website`,
-              },
-              {
-                name: `twitter:card`,
-                content: `summary_large_image`,
-              },
-              {
-                name: `twitter:creator`,
-                content: data.site.siteMetadata.author,
-              },
-              {
-                name: `twitter:site`,
-                content: data.site.siteMetadata.author,
-              },
-              {
-                name: `author`,
-                content: data.site.siteMetadata.author,
-              },
-              {
-                name: `twitter:title`,
-                content: title,
-              },
-              {
-                name: `twitter:description`,
-                content: metaDescription,
-              },
-              {
-                property: `og:image`,
-                content: `${data.site.siteMetadata.siteUrl}${ogimage ? ogimage : getSrc(data.avatar)}`,
-              },
-              {
-                name: `thumbnail`,
-                content: `${data.site.siteMetadata.siteUrl}${ogimage ? ogimage : getSrc(data.avatar)}`,
-              },
-            ]
-              .concat(
-                keywords.length > 0
-                  ? {
-                      name: `keywords`,
-                      content: keywords.join(`, `),
-                    }
-                  : []
-              )
-              .concat(meta)}
-          />
-        )
-      }}
-    />
+    <>
+      <html lang={lang} />
+      <title>{`${title} | ${siteMetadata.title}`}</title>
+      {metas.map(m => (
+        <meta key={m.name || m.property} {...m} />
+      ))}
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        href={siteMetadata.siteUrl + "/rss.xml"}
+        title="RSS2.0"
+      />
+    </>
   )
 }
 

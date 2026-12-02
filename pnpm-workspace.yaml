@@ -1,0 +1,11 @@
+allowBuilds:
+  '@parcel/watcher': true
+  core-js: false
+  core-js-pure: false
+  es5-ext: false
+  gatsby: true
+  gatsby-cli: false
+  lmdb: true
+  msgpackr-extract: true
+  sharp: true
+nodeLinker: hoisted

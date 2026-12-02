@@ -6,16 +6,16 @@ import Seo from "../components/seo"
 import AdSense from "../components/adsense"
 import PostMeta from "../components/post-meta"
 import {
-  TwitterShareButton,
+  XShareButton,
   LineShareButton,
   EmailShareButton,
   FacebookShareButton,
   HatenaShareButton,
-  TwitterIcon,
-  LineIcon,
-  EmailIcon,
-  FacebookIcon,
-  HatenaIcon,
+  XLegacyIcon,
+  LineLegacyIcon,
+  EmailLegacyIcon,
+  FacebookLegacyIcon,
+  HatenaLegacyIcon,
 } from 'react-share'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons"
@@ -45,11 +45,6 @@ class BlogPostTemplate extends React.Component {
 
     return (
       <Layout location={this.props.location} title={siteTitle} className="blog-post">
-        <Seo
-          title={post.frontmatter.title}
-          description={post.frontmatter.description || post.excerpt}
-          ogimage={post.frontmatter.ogimage}
-        />
         <article itemScope itemType="https://schema.org/BlogPosting">
           <h1 itemProp="headline">{post.frontmatter.title}</h1>
           <PostMeta post={post}/>
@@ -58,28 +53,28 @@ class BlogPostTemplate extends React.Component {
         <div id="share">
           <ul>
           <li>
-            <TwitterShareButton url={this.props.location.href} title={`${post.frontmatter.title} | ${siteTitle}`} via="wk">
-              <TwitterIcon size={32} round />
-            </TwitterShareButton>
+            <XShareButton url={this.props.location.href} text={`${post.frontmatter.title} | ${siteTitle}`} via="wk">
+              <XLegacyIcon size={32} round />
+            </XShareButton>
           </li>
           <li>
-            <HatenaShareButton url={this.props.location.href} title={`${post.frontmatter.title} | ${siteTitle}`}>
-              <HatenaIcon size={32} round />
+            <HatenaShareButton url={this.props.location.href} shareTitle={`${post.frontmatter.title} | ${siteTitle}`}>
+              <HatenaLegacyIcon size={32} round />
             </HatenaShareButton>
           </li>
           <li>
-            <FacebookShareButton url={this.props.location.href} quote={`${post.frontmatter.title} | ${siteTitle}`}>
-              <FacebookIcon size={32} round />
+            <FacebookShareButton url={this.props.location.href}>
+              <FacebookLegacyIcon size={32} round />
             </FacebookShareButton>
           </li>
           <li>
-            <LineShareButton url={this.props.location.href} title={`${post.frontmatter.title} | ${siteTitle}`}>
-              <LineIcon size={32} round />
+            <LineShareButton url={this.props.location.href} text={`${post.frontmatter.title} | ${siteTitle}`}>
+              <LineLegacyIcon size={32} round />
             </LineShareButton>
           </li>
           <li>
             <EmailShareButton url={this.props.location.href} subject={`${post.frontmatter.title} | ${siteTitle}`}>
-              <EmailIcon size={32} round />
+              <EmailLegacyIcon size={32} round />
             </EmailShareButton>
           </li>
           <li>
@@ -124,6 +119,17 @@ class BlogPostTemplate extends React.Component {
 }
 
 export default BlogPostTemplate
+
+export const Head = ({ data }) => {
+  const post = data.markdownRemark
+  return (
+    <Seo
+      title={post.frontmatter.title}
+      description={post.frontmatter.description || post.excerpt}
+      ogimage={post.frontmatter.ogimage}
+    />
+  )
+}
 
 export const pageQuery = graphql`
   query BlogPostBySlug($slug: String!) {
