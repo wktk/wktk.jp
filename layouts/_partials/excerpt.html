@@ -1,3 +1,5 @@
-{{- $text := .Plain | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- /* 見出しと脚注 (本文中の番号と末尾の一覧) は、抜粋に入れると文の途中に混ざるので除く */ -}}
+{{- $html := .Content | replaceRE `(?s)<h[1-6][^>]*>.*?</h[1-6]>` " " | replaceRE `<sup id="fnref[^"]*">.*?</sup>` "" | replaceRE `(?s)<div class="footnotes".*` "" -}}
+{{- $text := $html | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
 {{- if gt (strings.RuneCount $text) 140 }}{{ $text = printf "%s…" (substr $text 0 140) }}{{ end -}}
 {{- return $text -}}
