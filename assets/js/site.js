@@ -24,3 +24,21 @@ if (share) {
     })
   }
 }
+
+const loadScript = (src, attrs = {}) => {
+  const script = document.createElement('script')
+  script.src = src
+  script.async = true
+  Object.assign(script, attrs)
+  document.head.append(script)
+}
+
+const ads = document.querySelectorAll('ins.adsbygoogle')
+for (const _ of ads) (window.adsbygoogle = window.adsbygoogle || []).push({})
+
+const loadExternalScripts = () => {
+  if (ads.length) {
+    loadScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3703878768228760', { crossOrigin: 'anonymous' })
+  }
+}
+addEventListener('scroll', loadExternalScripts, { once: true, passive: true })
