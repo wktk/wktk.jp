@@ -36,5 +36,6 @@
 <link rel="sitemap" type="application/xml" href="/sitemap-index.xml">
 <link rel="alternate" type="application/rss+xml" href="{{ "rss.xml" | absURL }}" title="RSS2.0">
 <link rel="author" href="http://www.hatena.ne.jp/kw5/">
+{{ with resources.Get "js/site.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
 {{ with resources.Get "css/main.css" }}<style>{{ (. | minify).Content | safeCSS }}</style>{{ end }}
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
