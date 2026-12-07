@@ -1,0 +1,18 @@
+{{ define "main" }}
+<header class="page-header"><h1 class="page-title">{{ .Title }}</h1></header>
+<dl class="profile">
+  <dt>Twitter</dt><dd><a href="https://twitter.com/wk">@wk</a></dd>
+  <dt>GitHub</dt><dd><a href="https://github.com/wktk">@wktk</a></dd>
+  <dt>Email</dt><dd id="email"><span class="muted">loading...</span></dd>
+  <dt>Amazon</dt><dd><a href="https://www.amazon.co.jp/hz/wishlist/ls/1GFJ2PLYLVAOF?tag=4217986871-22">ほしい物リスト</a></dd>
+</dl>
+<script>
+{
+  const email = atob('ay53YWtpdGFuaUBnbWFpbC5jb20K').trim()
+  const a = document.createElement('a')
+  a.href = 'mailto:' + email
+  a.textContent = email
+  document.getElementById('email').replaceChildren(a)
+}
+</script>
+{{ end }}

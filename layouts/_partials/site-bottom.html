@@ -1,0 +1,25 @@
+<div class="site-bottom">
+  <div class="container">
+    <section class="bio" id="about" aria-label="著者">
+      <a class="bio-link" href="/about/">
+        {{- with (resources.Get "profile-pic.jpg").Fill "112x112 q80" }}
+        <img src="{{ .RelPermalink }}" width="56" height="56" alt="">
+        {{- end }}
+        <span class="bio-text"><span class="bio-name">{{ site.Params.author }}</span><span class="bio-sub">more about me »</span></span>
+      </a>
+    </section>
+    <section class="bottom-tags" id="tags" aria-label="タグ">
+      <h2 class="bottom-tags-title">Tags</h2>
+      <ul class="tag-index">
+        {{- range site.Taxonomies.tags.ByCount }}<li><a class="tag-link" href="{{ .Page.RelPermalink }}"><span class="tag-name">#{{ .Name }}</span><span class="tag-count">{{ .Count }}</span></a></li>{{ end -}}
+      </ul>
+    </section>
+    {{- if and (ne .Params.ads false) (ne .Kind "404") }}
+    <div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3703878768228760" data-ad-slot="2985375000" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+    {{- end }}
+    <footer class="site-footer">
+      <span>© {{ now.Year }} <a href="/">wktk.jp</a> · Built with <a href="https://gohugo.io/">Hugo</a></span>
+      <nav class="footer-nav" aria-label="サイト"><a href="/about/">About</a><a href="/rss.xml">RSS</a></nav>
+    </footer>
+  </div>
+</div>

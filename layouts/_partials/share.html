@@ -1,0 +1,16 @@
+{{- $url := .Permalink -}}
+{{- $text := printf "%s | %s" .Title site.Title -}}
+{{- $u := replace (urlquery $url) "+" "%20" -}}
+{{- $t := replace (urlquery $text) "+" "%20" -}}
+<div class="share-row">
+  <p class="share-label">シェア</p>
+  <ul class="share" data-title="{{ .Title }}" data-url="{{ $url }}">
+    <li><a href="{{ printf "https://x.com/intent/post?url=%s&text=%s&via=wk" $u $t | safeURL }}" target="_blank" rel="noopener" aria-label="X でポスト" title="X でポスト">{{ partial "icon.html" "simple/x" }}</a></li>
+    <li><a href="{{ printf "https://b.hatena.ne.jp/add?mode=confirm&url=%s&title=%s" $u $t | safeURL }}" target="_blank" rel="noopener" aria-label="はてなブックマークに追加" title="はてなブックマークに追加">{{ partial "icon.html" "simple/hatenabookmark" }}</a></li>
+    <li><a href="{{ printf "https://www.facebook.com/sharer/sharer.php?u=%s" $u | safeURL }}" target="_blank" rel="noopener" aria-label="Facebook でシェア" title="Facebook でシェア">{{ partial "icon.html" "simple/facebook" }}</a></li>
+    <li><a href="{{ printf "https://social-plugins.line.me/lineit/share?url=%s&text=%s" $u $t | safeURL }}" target="_blank" rel="noopener" aria-label="LINE で送る" title="LINE で送る">{{ partial "icon.html" "simple/line" }}</a></li>
+    <li><a href="{{ printf "mailto:?subject=%s&body=%s" $t $u | safeURL }}" aria-label="メールで送る" title="メールで送る">{{ partial "icon.html" "lucide/mail" }}</a></li>
+    <li><button type="button" class="share-copy" aria-label="タイトルと URL をコピー" title="タイトルと URL をコピー">{{ partial "icon.html" "lucide/copy" }}{{ partial "icon.html" "lucide/check" }}</button></li>
+    <li class="share-native" hidden><button type="button" aria-label="その他のアプリで共有" title="その他のアプリで共有">{{ partial "icon.html" "lucide/share-2" }}</button></li>
+  </ul>
+</div>

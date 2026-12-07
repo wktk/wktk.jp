@@ -1,0 +1,11 @@
+{{- /* 傍注の位置は注の番号ごとの anchor-name で決めるので (main.css の「傍注」)、記事の脚注の数だけ規則を出す */ -}}
+{{- $count := len (findRE `<li id="fn:[0-9]+"` .Content) -}}
+{{- if $count -}}
+  {{- $rules := slice -}}
+  {{- range $i := seq $count -}}
+    {{- $top := printf "anchor(--fnref-%d top)" $i -}}
+    {{- if gt $i 1 }}{{ $top = printf "max(%s, calc(anchor(--fn-%d bottom) + 0.75em))" $top (sub $i 1) }}{{ end -}}
+    {{- $rules = $rules | append (printf `.prose [id="fnref:%d"]{anchor-name:--fnref-%d}.prose [id="fn:%d"]{anchor-name:--fn-%d;top:%s}` $i $i $i $i $top) -}}
+  {{- end -}}
+  <style>@supports (anchor-name: --a){@media (min-width: 80rem){ {{- delimit $rules "" | safeCSS -}} }}</style>
+{{- end -}}
