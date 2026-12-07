@@ -1,4 +1,40 @@
+{{- $description := site.Params.description -}}
+{{- if .IsPage }}{{ $description = .Description | default (partial "excerpt.html" .) | default site.Params.description }}{{ end -}}
+{{- $ogTitle := .Title -}}
+{{- if .IsHome }}{{ $ogTitle = site.Title }}
+{{- else if eq .Kind "term" }}{{ $ogTitle = printf "Posts tagged %s" .Data.Term }}
+{{- else if eq .Kind "404" }}{{ $ogTitle = "404: Not Found" }}
+{{- end -}}
+{{- $title := cond .IsHome site.Title (printf "%s | %s" $ogTitle site.Title) -}}
+{{- $avatar := resources.Get "profile-pic.jpg" -}}
+{{- $image := ($avatar.Fill "400x400 q80").Permalink -}}
+{{- with .Params.ogimage }}{{ $image = absURL . }}{{ end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta property="og:title" content="{{ $ogTitle }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ $image }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="{{ site.Params.author }}">
+<meta name="twitter:site" content="{{ site.Params.author }}">
+<meta name="twitter:title" content="{{ $ogTitle }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="author" content="{{ site.Params.author }}">
+<meta name="thumbnail" content="{{ $image }}">
+{{- if or .IsHome (eq .Kind "term") }}
+<meta name="keywords" content="blog, gatsby, javascript, react">
+{{- end }}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafafd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2c2c31" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="{{ ($avatar.Fill "180x180 q80").RelPermalink }}">
+<link rel="sitemap" type="application/xml" href="/sitemap-index.xml">
+<link rel="alternate" type="application/rss+xml" href="{{ "rss.xml" | absURL }}" title="RSS2.0">
+<link rel="author" href="http://www.hatena.ne.jp/kw5/">
 {{ with resources.Get "css/main.css" }}<style>{{ (. | minify).Content | safeCSS }}</style>{{ end }}
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
