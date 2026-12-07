@@ -30,7 +30,7 @@
         ]
       },
       {
-        "source": "static/**",
+        "source": "**/*_hu_*",
         "headers": [
           {
             "key": "cache-control",
@@ -46,15 +46,183 @@
             "value": "public, max-age=31536000, immutable"
           }
         ]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/tags",
+        "destination": "/#tags",
+        "type": 301
       },
       {
-        "source": "page-data/**",
-        "headers": [
-          {
-            "key": "cache-control",
-            "value": "public, max-age=0, must-revalidate"
-          }
-        ]
+        "source": "/tags/",
+        "destination": "/#tags",
+        "type": 301
+      },
+      {
+        "source": "/archive/",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/tags/certificate/",
+        "destination": "/tags/exam/",
+        "type": 301
+      },
+      {
+        "source": "/tags/programming/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/tags/vps/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/tags/github/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/tags/gist/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/diary/",
+        "destination": "/tags/diary/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Diary/",
+        "destination": "/tags/diary/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/domain/",
+        "destination": "/tags/domain/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Domain/",
+        "destination": "/tags/domain/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/exam/",
+        "destination": "/tags/exam/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Exam/",
+        "destination": "/tags/exam/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/mobile/",
+        "destination": "/tags/mobile/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Mobile/",
+        "destination": "/tags/mobile/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/pxem/",
+        "destination": "/tags/pxem/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Pxem/",
+        "destination": "/tags/pxem/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/radio/",
+        "destination": "/tags/radio/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Radio/",
+        "destination": "/tags/radio/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/ruby/",
+        "destination": "/tags/ruby/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Ruby/",
+        "destination": "/tags/ruby/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/tech/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Tech/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/certificate/",
+        "destination": "/tags/exam/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Certificate/",
+        "destination": "/tags/exam/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/programming/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Programming/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/vps/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Vps/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/github/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Github/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/gist/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/archive/category/Gist/",
+        "destination": "/tags/tech/",
+        "type": 301
+      },
+      {
+        "source": "/sitemap-0.xml",
+        "destination": "/sitemap-index.xml",
+        "type": 301
       }
     ]
   }
