@@ -14,27 +14,29 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-go@v7
         with:
-          node-version: 24.23.0  # temporarily pinning to avoid 24.17.0 regression
-          cache: pnpm
+          go-version-file: go.mod
+          cache: false
+
+      - run: .github/scripts/install-hugo.sh
 
       - uses: actions/cache@v6
         with:
           path: |
-            **/node_modules
-          key: ${{ hashFiles('**/pnpm-lock.yaml') }}
+            resources/_gen
+            ${{ runner.temp }}/hugo_cache
+          key: hugo-${{ hashFiles('go.sum') }}-${{ github.sha }}
+          restore-keys: |
+            hugo-${{ hashFiles('go.sum') }}-
+            hugo-
 
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: make convert-netlify-redirect-to-firebase
+      - run: hugo --gc
+        env:
+          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
 
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_WKTKJP }}'
           projectId: wktkjp
-
-      - run: make clean

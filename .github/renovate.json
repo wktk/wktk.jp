@@ -7,6 +7,16 @@
       "automerge": true
     }
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/scripts/install-hugo\\.sh$/"],
+      "matchStrings": ["HUGO_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "gohugoio/hugo",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ],
   "lockFileMaintenance": {
     "enabled": true,
   },
