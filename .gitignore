@@ -70,3 +70,7 @@ yarn-error.log
 
 # Firebase
 .firebase/
+
+# Hugo
+/resources/
+.hugo_build.lock

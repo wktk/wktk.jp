@@ -1,0 +1,35 @@
+{{- $img := .PageInner.Resources.Get .Destination -}}
+{{- if not $img }}{{ errorf "%s: 画像 %q が見つからない" .PageInner.File.Path .Destination }}{{ else -}}
+{{- $sizes := "(min-width: 47.5rem) 680px, 90vw" -}}
+{{- /* main.css が読み込み前から表示の大きさを決められるよう、元の寸法を渡す */ -}}
+{{- $style := printf "--w: %d; --h: %d" $img.Width $img.Height -}}
+
+{{- if not (in (slice "jpeg" "png") $img.MediaType.SubType) -}}
+  {{- /* GIF はアニメーションを保つため変換しない */ -}}
+  <img src="{{ $img.RelPermalink }}" alt="{{ .PlainText }}" width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy" decoding="async" style="{{ $style | safeCSS }}">
+{{- else -}}
+  {{- $webp := slice -}}
+  {{- $fallback := slice -}}
+  {{- $largest := cond (gt $img.Width 1280) ($img.Resize "1280x q80") $img -}}
+  {{- range slice 320 640 960 -}}
+    {{- if lt . $largest.Width -}}
+      {{- $webp = $webp | append (printf "%s %dw" ($img.Resize (printf "%dx webp q75" .)).RelPermalink .) -}}
+      {{- $fallback = $fallback | append (printf "%s %dw" ($img.Resize (printf "%dx q80" .)).RelPermalink .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $webp = $webp | append (printf "%s %dw" ($largest.Process "webp q75").RelPermalink $largest.Width) -}}
+  {{- $fallback = $fallback | append (printf "%s %dw" $largest.RelPermalink $largest.Width) -}}
+  {{- if eq $img.MediaType.SubType "jpeg" -}}
+    {{- /* 透過のある PNG では背景が透けて見えるため、ぼかし画像は JPEG だけに付ける */ -}}
+    {{- $blur := $img.Resize "20x q30" -}}
+    {{- $style = printf "%s; background: url(data:image/jpeg;base64,%s) center / cover" $style ($blur.Content | base64Encode) -}}
+  {{- end -}}
+  {{- /* Gatsby と同じく原寸の画像へのリンクで包む。原稿で画像をリンクで囲んだときは、render-link.html がこのリンクを外す */ -}}
+  <a href="{{ $img.RelPermalink }}" target="_blank" rel="noopener">
+  <picture>
+    <source type="image/webp" srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}">
+    <img src="{{ $largest.RelPermalink }}" srcset="{{ delimit $fallback ", " }}" sizes="{{ $sizes }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}" loading="lazy" decoding="async" style="{{ $style | safeCSS }}">
+  </picture>
+  </a>
+{{- end -}}
+{{- end -}}

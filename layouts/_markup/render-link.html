@@ -1,0 +1,10 @@
+{{- $href := .Destination -}}
+{{- $url := urls.Parse .Destination -}}
+{{- if and (not $url.IsAbs) (not (strings.HasPrefix .Destination "/")) (not (strings.HasPrefix .Destination "#")) -}}
+  {{- with .PageInner.Resources.Get $url.Path }}{{ $href = .RelPermalink }}{{ else }}{{ errorf "%s: リンク先 %q が見つからない" $.PageInner.File.Path $.Destination }}{{ end -}}
+{{- end -}}
+{{- $text := .Text -}}
+{{- /* 中身が render-image.html の原寸へのリンクなら、リンクが入れ子にならないよう内側を外す */ -}}
+{{- if strings.HasPrefix (strings.TrimSpace $text) "<a " }}{{ $text = $text | replaceRE `^\s*<a [^>]*>` "" | replaceRE `</a>\s*$` "" | safeHTML }}{{ end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ $text }}</a>
+{{- /**/ -}}
