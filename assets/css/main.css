@@ -1,0 +1,962 @@
+/* ===== Tokens ===== */
+@property --r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#fafafd, #2c2c31);
+  --surface: light-dark(#f0f1f6, #37373d);
+  --border: light-dark(#d9dae1, #4c4c54);
+  --text: light-dark(#333440, #dddde3);
+  --muted: light-dark(#61626f, #a3a4ae);
+  --head: light-dark(#1d1a3a, #f4f5fb);
+  --link: light-dark(#38338a, #c2c5fe);
+  --hover: light-dark(#4354c8, #b9f4d9);
+  --accent: light-dark(#4843aa, #acaffc);
+
+  --font-body: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  /* Hiragino Kaku Gothic ProN は W3/W6 しかないため、見出しは Hiragino Sans を先に当てる */
+  --font-head: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* minor third (1.2) のモジュラースケール */
+  --fs-sm: 0.8333em;
+  --fs-h3: 1.2em;
+  --fs-h2: 1.44em;
+  --fs-h1: clamp(1.6em, 1.3em + 1.5vw, 2.074em);
+
+  --leading: 1.9;
+  --measure: 40em;
+  --pad: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+/* ===== Base ===== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  line-height: var(--leading);
+  letter-spacing: 0.025em;
+  --r: calc(var(--leading) * 1em);
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+body > main {
+  flex: 1;
+}
+
+a {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+a:hover {
+  color: var(--hover);
+  text-decoration-color: currentColor;
+}
+
+sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.container {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+  box-sizing: content-box;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ===== Site header ===== */
+.site-header {
+  padding-block: var(--r) calc(var(--r) * 0.5);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.site-name {
+  font-family: var(--font-head);
+  font-size: 1.2em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--head);
+  text-decoration: none;
+}
+
+.site-name:hover {
+  color: var(--head);
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.25em;
+  font-size: var(--fs-sm);
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--hover);
+}
+
+/* ===== Post header ===== */
+.post-header {
+  margin-block: calc(var(--r) * 0.9) calc(var(--r) * 1.5);
+}
+
+.post-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--head);
+  text-wrap: pretty;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6em;
+  margin: calc(var(--r) * 0.5) 0 0;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.post-meta .sep {
+  color: var(--border);
+}
+
+.tag {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* ===== Prose ===== */
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose :is(p, ul, ol, blockquote, table) {
+  margin-block: 0 var(--r);
+}
+
+.prose p {
+  text-wrap: pretty;
+}
+
+.prose :is(h2, h3, h4) {
+  font-family: var(--font-head);
+  font-weight: 600;
+  color: var(--head);
+  letter-spacing: 0.02em;
+}
+
+.prose h2 {
+  margin-block: calc(var(--r) * 2.25) calc(var(--r) * 0.6);
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-h2);
+  line-height: 1.45;
+}
+
+.prose h3 {
+  margin-block: calc(var(--r) * 1.5) calc(var(--r) * 0.4);
+  font-size: var(--fs-h3);
+  line-height: 1.5;
+}
+
+.prose h4 {
+  margin-block: calc(var(--r) * 1.25) calc(var(--r) * 0.3);
+  font-size: 1em;
+  line-height: 1.6;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.5em;
+}
+
+.prose li {
+  margin-block: calc(var(--r) * 0.15);
+}
+
+.prose li > :is(ul, ol) {
+  margin-block: calc(var(--r) * 0.15) 0;
+}
+
+.prose li > p {
+  margin-block: 0;
+}
+
+.prose li::marker {
+  color: var(--muted);
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding: 0.1em 0 0.1em 1.1em;
+  border-left: 3px solid var(--border);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 寸法の値が無い画像 (原稿に直接書いた <img> など) は、ここで縦横比を保ったまま上限に収める */
+.prose img {
+  display: block;
+  max-width: 100%;
+  max-height: min(80vh, 44rem);
+  width: auto;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--border);
+}
+
+/* 元の寸法 (render-image.html が渡す) から幅を決め、読み込む前から場所を確保する。
+   max-height と同じ上限を、縦横比を保ったまま幅で掛ける */
+.prose img[style*="--w"] {
+  width: min(100%, calc(var(--w) * 1px), calc(min(80vh, 44rem) * var(--w) / var(--h)));
+  max-height: none;
+}
+
+.prose p:has(> img:only-child, > a:only-child > picture) {
+  margin-block: calc(var(--r) * 1.25);
+}
+
+.prose hr {
+  height: 1px;
+  margin-block: calc(var(--r) * 2);
+  border: 0;
+  background: var(--border);
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375em;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose :is(th, td) {
+  padding: 0.45em 1em;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.prose :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.prose :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.prose th {
+  font-weight: 600;
+  color: var(--head);
+  border-bottom-color: var(--muted);
+}
+
+/* ===== Code ===== */
+code,
+pre {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+}
+
+:not(pre) > code {
+  padding: 0.12em 0.4em;
+  border-radius: 0.3em;
+  background: var(--surface);
+  font-size: 0.875em;
+}
+
+.prose pre {
+  padding: 1.1em 1.35em;
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-size: 0.8125em;
+  line-height: 1.7;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+/* Chroma は div.highlight > pre で出力し、ハイライトしないコードは pre だけになる */
+.prose pre,
+.prose .highlight {
+  margin-block: 0 var(--r);
+}
+
+.prose .highlight pre {
+  margin-block: 0;
+}
+
+.prose pre:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 40rem) {
+  .prose pre {
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    border-radius: 0;
+  }
+}
+
+/* Chroma (Hugo のコードハイライト) のクラス */
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.chroma :is(.k, .kd, .kn, .kp, .kr, .ow, .nf, .fm, .nt) {
+  color: light-dark(#4843aa, #b6b8ff);
+}
+
+.chroma :is(.kt, .kc, .nb, .bp, .nc, .nn, .ne) {
+  color: light-dark(#1d6670, #8fd3dc);
+}
+
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
+  color: light-dark(#2f6b3f, #9fd8a8);
+}
+
+.chroma :is(.nv, .vc, .vg, .vi, .vm, .na) {
+  color: light-dark(#8a3d1f, #f0b48e);
+}
+
+.chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo, .nd, .nl) {
+  color: light-dark(#7a5a00, #e8cc7a);
+}
+
+.chroma :is(.o, .p) {
+  color: var(--muted);
+}
+
+.chroma .gd {
+  background: light-dark(#fbe3e3, #4a2c30);
+}
+
+.chroma .gi {
+  background: light-dark(#e1f3e4, #2b4433);
+}
+
+.chroma :is(.gh, .gu, .gs) {
+  font-weight: 600;
+}
+
+.chroma .ge {
+  font-style: italic;
+}
+
+/* ===== Footnotes (Goldmark の出力) ===== */
+.footnote-ref {
+  padding: 0 0.15em;
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.footnote-ref::before {
+  content: "*";
+}
+
+.footnotes {
+  margin-top: calc(var(--r) * 2.5);
+  padding-top: calc(var(--r) * 0.75);
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.footnotes::before {
+  content: "脚注";
+  display: block;
+  margin-bottom: calc(var(--r) * 0.4);
+  font-family: var(--font-head);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.footnotes > hr {
+  display: none;
+}
+
+.footnotes ol {
+  margin: 0;
+  padding-left: 2.2em;
+}
+
+.footnotes li {
+  margin-block: 0.35em;
+}
+
+.footnotes li::marker {
+  content: "*" counter(list-item) "  ";
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.footnotes li p {
+  margin: 0;
+}
+
+.footnotes li:target {
+  border-radius: 0.25em;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.footnote-backref {
+  margin-left: 0.3em;
+  text-decoration: none;
+}
+
+/* 傍注: 広い画面では、末尾の脚注を参照の高さで本文の右に置く。
+   2 番目以降は「参照の高さ」と「1 つ前の注の下端」の低い方に置き、重ならないようにする。
+   注の番号ごとに anchor-name を振るのは 40 番まで。41 番目以降は末尾に並べたままにする */
+@supports (anchor-name: --a) {
+@media (min-width: 80rem) {
+  .prose {
+    position: relative;
+  }
+
+  .footnotes {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .footnotes::before {
+    content: none;
+  }
+
+  .footnotes ol {
+    padding: 0;
+  }
+
+  .footnotes li:nth-child(-n + 40) {
+    position: absolute;
+    left: calc(100% + 2.5rem);
+    width: 14rem;
+    margin: 0;
+    list-style-position: inside;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+  }
+
+  .footnotes li p {
+    display: inline;
+  }
+
+  .footnote-backref {
+    display: none;
+  }
+
+  .prose [id="fnref:1"] { anchor-name: --fnref-1; }
+  .prose [id="fn:1"] { anchor-name: --fn-1; top: anchor(--fnref-1 top); }
+  .prose [id="fnref:2"] { anchor-name: --fnref-2; }
+  .prose [id="fn:2"] { anchor-name: --fn-2; top: max(anchor(--fnref-2 top), calc(anchor(--fn-1 bottom) + 0.75em)); }
+  .prose [id="fnref:3"] { anchor-name: --fnref-3; }
+  .prose [id="fn:3"] { anchor-name: --fn-3; top: max(anchor(--fnref-3 top), calc(anchor(--fn-2 bottom) + 0.75em)); }
+  .prose [id="fnref:4"] { anchor-name: --fnref-4; }
+  .prose [id="fn:4"] { anchor-name: --fn-4; top: max(anchor(--fnref-4 top), calc(anchor(--fn-3 bottom) + 0.75em)); }
+  .prose [id="fnref:5"] { anchor-name: --fnref-5; }
+  .prose [id="fn:5"] { anchor-name: --fn-5; top: max(anchor(--fnref-5 top), calc(anchor(--fn-4 bottom) + 0.75em)); }
+  .prose [id="fnref:6"] { anchor-name: --fnref-6; }
+  .prose [id="fn:6"] { anchor-name: --fn-6; top: max(anchor(--fnref-6 top), calc(anchor(--fn-5 bottom) + 0.75em)); }
+  .prose [id="fnref:7"] { anchor-name: --fnref-7; }
+  .prose [id="fn:7"] { anchor-name: --fn-7; top: max(anchor(--fnref-7 top), calc(anchor(--fn-6 bottom) + 0.75em)); }
+  .prose [id="fnref:8"] { anchor-name: --fnref-8; }
+  .prose [id="fn:8"] { anchor-name: --fn-8; top: max(anchor(--fnref-8 top), calc(anchor(--fn-7 bottom) + 0.75em)); }
+  .prose [id="fnref:9"] { anchor-name: --fnref-9; }
+  .prose [id="fn:9"] { anchor-name: --fn-9; top: max(anchor(--fnref-9 top), calc(anchor(--fn-8 bottom) + 0.75em)); }
+  .prose [id="fnref:10"] { anchor-name: --fnref-10; }
+  .prose [id="fn:10"] { anchor-name: --fn-10; top: max(anchor(--fnref-10 top), calc(anchor(--fn-9 bottom) + 0.75em)); }
+  .prose [id="fnref:11"] { anchor-name: --fnref-11; }
+  .prose [id="fn:11"] { anchor-name: --fn-11; top: max(anchor(--fnref-11 top), calc(anchor(--fn-10 bottom) + 0.75em)); }
+  .prose [id="fnref:12"] { anchor-name: --fnref-12; }
+  .prose [id="fn:12"] { anchor-name: --fn-12; top: max(anchor(--fnref-12 top), calc(anchor(--fn-11 bottom) + 0.75em)); }
+  .prose [id="fnref:13"] { anchor-name: --fnref-13; }
+  .prose [id="fn:13"] { anchor-name: --fn-13; top: max(anchor(--fnref-13 top), calc(anchor(--fn-12 bottom) + 0.75em)); }
+  .prose [id="fnref:14"] { anchor-name: --fnref-14; }
+  .prose [id="fn:14"] { anchor-name: --fn-14; top: max(anchor(--fnref-14 top), calc(anchor(--fn-13 bottom) + 0.75em)); }
+  .prose [id="fnref:15"] { anchor-name: --fnref-15; }
+  .prose [id="fn:15"] { anchor-name: --fn-15; top: max(anchor(--fnref-15 top), calc(anchor(--fn-14 bottom) + 0.75em)); }
+  .prose [id="fnref:16"] { anchor-name: --fnref-16; }
+  .prose [id="fn:16"] { anchor-name: --fn-16; top: max(anchor(--fnref-16 top), calc(anchor(--fn-15 bottom) + 0.75em)); }
+  .prose [id="fnref:17"] { anchor-name: --fnref-17; }
+  .prose [id="fn:17"] { anchor-name: --fn-17; top: max(anchor(--fnref-17 top), calc(anchor(--fn-16 bottom) + 0.75em)); }
+  .prose [id="fnref:18"] { anchor-name: --fnref-18; }
+  .prose [id="fn:18"] { anchor-name: --fn-18; top: max(anchor(--fnref-18 top), calc(anchor(--fn-17 bottom) + 0.75em)); }
+  .prose [id="fnref:19"] { anchor-name: --fnref-19; }
+  .prose [id="fn:19"] { anchor-name: --fn-19; top: max(anchor(--fnref-19 top), calc(anchor(--fn-18 bottom) + 0.75em)); }
+  .prose [id="fnref:20"] { anchor-name: --fnref-20; }
+  .prose [id="fn:20"] { anchor-name: --fn-20; top: max(anchor(--fnref-20 top), calc(anchor(--fn-19 bottom) + 0.75em)); }
+  .prose [id="fnref:21"] { anchor-name: --fnref-21; }
+  .prose [id="fn:21"] { anchor-name: --fn-21; top: max(anchor(--fnref-21 top), calc(anchor(--fn-20 bottom) + 0.75em)); }
+  .prose [id="fnref:22"] { anchor-name: --fnref-22; }
+  .prose [id="fn:22"] { anchor-name: --fn-22; top: max(anchor(--fnref-22 top), calc(anchor(--fn-21 bottom) + 0.75em)); }
+  .prose [id="fnref:23"] { anchor-name: --fnref-23; }
+  .prose [id="fn:23"] { anchor-name: --fn-23; top: max(anchor(--fnref-23 top), calc(anchor(--fn-22 bottom) + 0.75em)); }
+  .prose [id="fnref:24"] { anchor-name: --fnref-24; }
+  .prose [id="fn:24"] { anchor-name: --fn-24; top: max(anchor(--fnref-24 top), calc(anchor(--fn-23 bottom) + 0.75em)); }
+  .prose [id="fnref:25"] { anchor-name: --fnref-25; }
+  .prose [id="fn:25"] { anchor-name: --fn-25; top: max(anchor(--fnref-25 top), calc(anchor(--fn-24 bottom) + 0.75em)); }
+  .prose [id="fnref:26"] { anchor-name: --fnref-26; }
+  .prose [id="fn:26"] { anchor-name: --fn-26; top: max(anchor(--fnref-26 top), calc(anchor(--fn-25 bottom) + 0.75em)); }
+  .prose [id="fnref:27"] { anchor-name: --fnref-27; }
+  .prose [id="fn:27"] { anchor-name: --fn-27; top: max(anchor(--fnref-27 top), calc(anchor(--fn-26 bottom) + 0.75em)); }
+  .prose [id="fnref:28"] { anchor-name: --fnref-28; }
+  .prose [id="fn:28"] { anchor-name: --fn-28; top: max(anchor(--fnref-28 top), calc(anchor(--fn-27 bottom) + 0.75em)); }
+  .prose [id="fnref:29"] { anchor-name: --fnref-29; }
+  .prose [id="fn:29"] { anchor-name: --fn-29; top: max(anchor(--fnref-29 top), calc(anchor(--fn-28 bottom) + 0.75em)); }
+  .prose [id="fnref:30"] { anchor-name: --fnref-30; }
+  .prose [id="fn:30"] { anchor-name: --fn-30; top: max(anchor(--fnref-30 top), calc(anchor(--fn-29 bottom) + 0.75em)); }
+  .prose [id="fnref:31"] { anchor-name: --fnref-31; }
+  .prose [id="fn:31"] { anchor-name: --fn-31; top: max(anchor(--fnref-31 top), calc(anchor(--fn-30 bottom) + 0.75em)); }
+  .prose [id="fnref:32"] { anchor-name: --fnref-32; }
+  .prose [id="fn:32"] { anchor-name: --fn-32; top: max(anchor(--fnref-32 top), calc(anchor(--fn-31 bottom) + 0.75em)); }
+  .prose [id="fnref:33"] { anchor-name: --fnref-33; }
+  .prose [id="fn:33"] { anchor-name: --fn-33; top: max(anchor(--fnref-33 top), calc(anchor(--fn-32 bottom) + 0.75em)); }
+  .prose [id="fnref:34"] { anchor-name: --fnref-34; }
+  .prose [id="fn:34"] { anchor-name: --fn-34; top: max(anchor(--fnref-34 top), calc(anchor(--fn-33 bottom) + 0.75em)); }
+  .prose [id="fnref:35"] { anchor-name: --fnref-35; }
+  .prose [id="fn:35"] { anchor-name: --fn-35; top: max(anchor(--fnref-35 top), calc(anchor(--fn-34 bottom) + 0.75em)); }
+  .prose [id="fnref:36"] { anchor-name: --fnref-36; }
+  .prose [id="fn:36"] { anchor-name: --fn-36; top: max(anchor(--fnref-36 top), calc(anchor(--fn-35 bottom) + 0.75em)); }
+  .prose [id="fnref:37"] { anchor-name: --fnref-37; }
+  .prose [id="fn:37"] { anchor-name: --fn-37; top: max(anchor(--fnref-37 top), calc(anchor(--fn-36 bottom) + 0.75em)); }
+  .prose [id="fnref:38"] { anchor-name: --fnref-38; }
+  .prose [id="fn:38"] { anchor-name: --fn-38; top: max(anchor(--fnref-38 top), calc(anchor(--fn-37 bottom) + 0.75em)); }
+  .prose [id="fnref:39"] { anchor-name: --fnref-39; }
+  .prose [id="fn:39"] { anchor-name: --fn-39; top: max(anchor(--fnref-39 top), calc(anchor(--fn-38 bottom) + 0.75em)); }
+  .prose [id="fnref:40"] { anchor-name: --fnref-40; }
+  .prose [id="fn:40"] { anchor-name: --fn-40; top: max(anchor(--fnref-40 top), calc(anchor(--fn-39 bottom) + 0.75em)); }
+}
+}
+
+/* ===== Embeds ===== */
+/* Twitter の埋め込みは、widgets.js が読み込まれるまで blockquote のまま表示される */
+.prose blockquote.twitter-tweet {
+  max-width: 34rem;
+  padding: 0.9em 1.2em;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  font-size: 0.9375em;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.prose blockquote.twitter-tweet > p {
+  margin: 0 0 0.5em;
+  color: var(--text);
+}
+
+.prose .twitter-tweet-rendered {
+  margin-block: 0 var(--r) !important;
+}
+
+/* 埋め込みの中身はライトの文書なので、ページがダークのときに color-scheme が食い違い、
+   iframe の背景が白く塗られて角丸の外側に出る。iframe 要素の側をライトにそろえて透過させる */
+.prose .twitter-tweet iframe {
+  color-scheme: light;
+}
+
+/* ===== After post ===== */
+.post-after {
+  margin-top: calc(var(--r) * 2.5);
+}
+
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 1em;
+}
+
+.share-label {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share :is(a, button) {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.share :is(a, button):hover {
+  color: var(--hover);
+  border-color: currentColor;
+}
+
+.share .icon {
+  width: 1.0625rem;
+  height: 1.0625rem;
+}
+
+.share-copy:not(.copied) .icon:last-child,
+.share-copy.copied .icon:first-child {
+  display: none;
+}
+
+/* マウスが乗ったままでもコピーした状態の色を出すため、:hover より詳細度を上げる */
+.share .share-copy.copied {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+.cite-note {
+  margin: calc(var(--r) * 0.5) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25em;
+  margin: calc(var(--r) * 1.5) 0 0;
+  padding: var(--r) 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.pager a {
+  display: block;
+  line-height: 1.6;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.pager a:hover .pager-title {
+  color: var(--hover);
+}
+
+.pager .next {
+  text-align: right;
+}
+
+.pager-label {
+  display: block;
+  margin-bottom: 0.25em;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.pager-title {
+  font-family: var(--font-head);
+  font-weight: 600;
+  color: var(--head);
+}
+
+@media (max-width: 36rem) {
+  .pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager .next {
+    text-align: left;
+  }
+}
+
+/* ===== Lists (top / tag pages) ===== */
+.post-list {
+  margin: calc(var(--r) * 0.9) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-list > li {
+  margin-bottom: calc(var(--r) * 1.4);
+}
+
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.25em;
+  align-items: start;
+}
+
+.post-item > .post-meta {
+  grid-column: 1 / -1;
+  margin: 0 0 0.2em;
+}
+
+.post-item-body {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.post-thumb {
+  grid-column: 2;
+  grid-row: 2;
+  width: 6.5rem;
+  aspect-ratio: 1;
+  /* 記事名の 1 行目の字面の上端にそろえる (line-height 1.5 の半行間ぶん) */
+  margin-top: calc(var(--fs-h3) * 0.25);
+}
+
+.post-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+}
+
+@media (max-width: 36rem) {
+  .post-thumb {
+    width: 4.5rem;
+  }
+}
+
+.post-list-title {
+  font-family: var(--font-head);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--head);
+  text-decoration: none;
+}
+
+.post-list-excerpt {
+  display: -webkit-box;
+  margin: 0.35em 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.9375em;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* ===== Other pages ===== */
+.page-header {
+  margin-block: calc(var(--r) * 0.9) calc(var(--r) * 1.25);
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--head);
+}
+
+.page-title-tag {
+  color: var(--accent);
+}
+
+.page-sub {
+  margin: calc(var(--r) * 0.25) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5em 2em;
+  align-items: baseline;
+  margin: 0;
+}
+
+.profile dt {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.profile dd {
+  margin: 0;
+}
+
+/* ===== Site bottom (bio / tags / ad / footer) ===== */
+.site-bottom {
+  margin-top: calc(var(--r) * 3);
+  padding-block: calc(var(--r) * 1.5) var(--r);
+  background: var(--surface);
+}
+
+.bio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bio-link img {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+}
+
+.bio-text {
+  display: grid;
+  gap: 0.1em;
+}
+
+.bio-name {
+  font-family: var(--font-head);
+  font-weight: 600;
+  color: var(--head);
+}
+
+.bio-sub {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.bio-link:hover :is(.bio-name, .bio-sub) {
+  color: var(--hover);
+}
+
+.bottom-tags {
+  margin-top: var(--r);
+}
+
+.bottom-tags-title {
+  margin: 0 0 0.4em;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tag-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 1.4em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375em;
+}
+
+.tag-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  text-decoration: none;
+}
+
+.tag-link:hover .tag-name {
+  text-decoration: underline;
+}
+
+.tag-count {
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.ad {
+  margin-top: calc(var(--r) * 1.25);
+}
+
+/* 配信できる広告がないときは枠ごと隠す */
+.ad:has(ins[data-ad-status="unfilled"]) {
+  display: none;
+}
+
+.google-auto-placed {
+  margin-block: var(--r);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5em 1em;
+  margin-top: calc(var(--r) * 1.25);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 1.25em;
+}
+
+.footer-nav a {
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--hover);
+}
