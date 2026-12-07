@@ -4,7 +4,7 @@ date: 2020-06-10T00:20:00+0900
 updated: 2020-10-07T21:34:24+09:00
 slug: entry/migrated-from-netlify-to-firebase-hosting
 tags: ["tech"]
-ogimage: /ogimage/2020-06-10.png
+ogimage: /ogimage/2020-06-10.webp
 featuredImage: ./2020-06-10.webp
 ---
 
