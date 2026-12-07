@@ -3,7 +3,7 @@ locale = "ja"
 title = "wktk's blog"
 timeZone = "Asia/Tokyo"
 hasCJKLanguage = true
-disableKinds = ["section"]
+disableKinds = ["section", "taxonomy"]
 
 # 記事の横に置いたファイルは、本文から参照したものだけを出力する
 [[cascade]]

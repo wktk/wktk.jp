@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post-header">
+    <h1 class="post-title" itemprop="headline">{{ .Title }}</h1>
+    {{ partial "post-meta.html" . }}
+  </header>
+  <div class="prose" itemprop="articleBody">
+{{ .Content }}
+  </div>
+</article>
+<div class="post-after">
+  {{ partial "share.html" . }}
+  <p class="cite-note">記事の内容を引用・参考にする際は参考文献として記載いただくようお願いします。</p>
+  <nav class="pager" aria-label="前後の記事">
+    {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}" rel="prev"><span class="pager-label">← 古い記事</span><span class="pager-title">{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+    {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}" rel="next"><span class="pager-label">新しい記事 →</span><span class="pager-title">{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+  </nav>
+</div>
+{{ end }}

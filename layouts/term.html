@@ -1,0 +1,4 @@
+{{ define "main" }}
+<header class="page-header"><h1 class="page-title">Posts tagged <span class="page-title-tag">#{{ .Data.Term }}</span></h1><p class="page-sub">{{ len .Pages }} 件の記事</p></header>
+{{ partial "post-list.html" .Pages }}
+{{ end }}

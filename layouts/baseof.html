@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="/">{{ site.Title }}</a>
+    <nav class="site-nav"><a href="/about/">About</a></nav>
+  </div>
+</header>
+<main>
+  <div class="container">
+{{ block "main" . }}{{ end }}
+  </div>
+</main>
+{{ partial "site-bottom.html" . }}
+</body>
+</html>

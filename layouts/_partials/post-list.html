@@ -1,0 +1,17 @@
+<ul class="post-list">
+{{- range . }}
+  {{- $page := . }}
+  <li class="post-item">
+    {{- partial "post-meta.html" $page -}}
+    {{- with .Params.featuredImage -}}
+      {{- with $page.Resources.Get (strings.TrimPrefix "./" .) -}}
+        {{- $thumb := .Fill "240x240 webp q75" -}}
+        <a class="post-thumb" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy" decoding="async"></a>
+      {{- else -}}
+        {{- errorf "%s: featuredImage %q が見つからない" $page.File.Path . -}}
+      {{- end }}
+    {{- end -}}
+    <div class="post-item-body"><a class="post-list-title" href="{{ .RelPermalink }}">{{ .Title }}</a><p class="post-list-excerpt">{{ .Description | default (partial "excerpt.html" .) }}</p></div>
+  </li>
+{{- end }}
+</ul>

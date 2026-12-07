@@ -1,0 +1,9 @@
+{{- $res := resources.Get (printf "icons/%s.svg" .) -}}
+{{- if not $res }}{{ errorf "アイコン %q が見つからない" . }}{{ end -}}
+{{- $svg := $res.Content | replaceRE `<title>.*?</title>` "" -}}
+{{- $tag := index (findRE `<svg[^>]*>` $svg 1) 0 -}}
+{{- $attrs := $tag | replaceRE `\s(class|width|height|role)="[^"]*"` "" | replaceRE `^<svg|>$` "" | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- /* Simple Icons の SVG は塗りの色を持たないので、文字色で塗る */ -}}
+{{- $fill := cond (strings.HasPrefix . "simple/") ` fill="currentColor"` "" -}}
+{{- $svg = replace $svg $tag (printf `<svg class="icon" aria-hidden="true" focusable="false"%s %s>` $fill $attrs) 1 -}}
+{{- $svg | replaceRE `>\s+<` "><" | strings.TrimSpace | safeHTML -}}
