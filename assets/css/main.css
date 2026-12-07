@@ -154,7 +154,6 @@ sup {
   line-height: 1.4;
   letter-spacing: 0.02em;
   color: var(--head);
-  text-wrap: pretty;
 }
 
 .post-meta {
@@ -183,10 +182,6 @@ sup {
 
 .prose :is(p, ul, ol, blockquote, table) {
   margin-block: 0 var(--r);
-}
-
-.prose p {
-  text-wrap: pretty;
 }
 
 .prose :is(h2, h3, h4) {
