@@ -37,6 +37,26 @@ const ads = document.querySelectorAll('ins.adsbygoogle')
 for (const _ of ads) (window.adsbygoogle = window.adsbygoogle || []).push({})
 
 const loadExternalScripts = () => {
+  const tweets = document.querySelectorAll('.twitter-tweet')
+  if (tweets.length) {
+    const dark = matchMedia('(prefers-color-scheme: dark)')
+    const originals = [...tweets].map((tweet) => tweet.cloneNode(true))
+    const setTheme = (tweets) => {
+      for (const tweet of tweets) tweet.dataset.theme = dark.matches ? 'dark' : 'light'
+    }
+    // 埋め込みは描画した後にテーマを変えられないので、OS の設定が変わったら描画前の要素に戻して描画し直す
+    dark.addEventListener('change', () => {
+      const fresh = [...document.querySelectorAll('.twitter-tweet')].map((tweet, i) => {
+        const original = originals[i].cloneNode(true)
+        tweet.replaceWith(original)
+        return original
+      })
+      setTheme(fresh)
+      window.twttr?.widgets?.load()
+    })
+    setTheme(tweets)
+    loadScript('https://platform.twitter.com/widgets.js')
+  }
   if (ads.length) {
     loadScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3703878768228760', { crossOrigin: 'anonymous' })
   }
