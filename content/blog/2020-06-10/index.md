@@ -29,9 +29,7 @@ Netlify の日本からのレイテンシも気になっていたのと、Fireba
 
 ### HTTP リダイレクトの自動生成
 
-Netlify では、[gastby-plugin-netlify](https://www.gatsbyjs.org/packages/gatsby-plugin-netlify/) を入れておけば
-[Netlify の仕様](https://docs.netlify.com/routing/redirects/) に合わせて `public/_redirects` が生成され、
-HTTP リダイレクトが行えた。
+Netlify では、[gastby-plugin-netlify](https://www.gatsbyjs.org/packages/gatsby-plugin-netlify/) を入れておけば [Netlify の仕様](https://docs.netlify.com/routing/redirects/) に合わせて `public/_redirects` が生成され、HTTP リダイレクトが行えた。
 
 Firebase では `firebase.json` に記述する必要がある。
 当サイトではリダイレクトを動的に生成しているので、`firebase.json` への記述は煩わしい。
@@ -52,8 +50,7 @@ mv firebase.json.tmp firebase.json
 
 Netlify では GitHub からの CD 機能を内蔵していて簡単だったが、Firebase では `firebase deploy` コマンドを経由する。
 
-自動デプロイの設定ファイルは、移植性を確保するために実際の処理内容を極力 `Makefile` に記述している。
-YAML はサービス上で `make deploy` を動かすためのアダプターの役割に徹する棲み分けを図っている。
+自動デプロイの設定ファイルは、移植性を確保するために実際の処理内容を極力 `Makefile` に記述している。YAML はサービス上で `make deploy` を動かすためのアダプターの役割に徹する棲み分けを図っている。
 こうすることで、例えば CircleCI や Travis CI に変えたくなったら簡単に変えられる状態を目指している。
 このため、[GitHub Marketplace にある Action](https://github.com/marketplace/actions/github-action-for-firebase)
 は使用していない。
