@@ -2,7 +2,7 @@
 # Hugo の公式リリースを取得し、同じリリースのチェックサムと照合してから PATH に加える
 set -euo pipefail
 
-HUGO_VERSION=0.171.2
+HUGO_VERSION=0.172.0
 
 archive="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
 base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
