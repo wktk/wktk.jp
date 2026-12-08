@@ -111,7 +111,7 @@ jobs:
               exit "$rc"
               ;;
           esac
-          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+          gh api --silent "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
             -f state="$state" \
             -f context=build-output \
             -f description="$description" \
