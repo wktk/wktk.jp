@@ -1,12 +1,7 @@
 {
   "assignees": ["wktk"],
   "reviewers": ["wktk"],
-  "packageRules": [
-    {
-      "updateTypes": ["minor", "patch", "pin", "digest"],
-      "automerge": true
-    }
-  ],
+  "automerge": true,
   "customManagers": [
     {
       "customType": "regex",
