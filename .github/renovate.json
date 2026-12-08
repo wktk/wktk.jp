@@ -18,14 +18,14 @@
     }
   ],
   "lockFileMaintenance": {
-    "enabled": true,
+    "enabled": true
   },
   "schedule": [
     "after 7am",
     "before 1pm"
   ],
   "extends": [
-    "config:base",
+    "config:recommended",
     "group:recommended",
     ":timezone(Asia/Tokyo)"
   ]
