@@ -36,7 +36,10 @@ const loadScript = (src, attrs = {}) => {
 const ads = document.querySelectorAll('ins.adsbygoogle')
 for (const _ of ads) (window.adsbygoogle = window.adsbygoogle || []).push({})
 
+let loaded = false
 const loadExternalScripts = () => {
+  if (loaded) return
+  loaded = true
   const tweets = document.querySelectorAll('.twitter-tweet')
   if (tweets.length) {
     const dark = matchMedia('(prefers-color-scheme: dark)')
@@ -62,3 +65,10 @@ const loadExternalScripts = () => {
   }
 }
 addEventListener('scroll', loadExternalScripts, { once: true, passive: true })
+// スクロールできないページでは scroll が起きないので、広告やツイートが最初から画面の近くにあればそれで読み込む
+const observer = new IntersectionObserver((entries) => {
+  if (!entries.some((entry) => entry.isIntersecting)) return
+  observer.disconnect()
+  loadExternalScripts()
+}, { rootMargin: '200px' })
+for (const element of document.querySelectorAll('ins.adsbygoogle, .twitter-tweet')) observer.observe(element)
