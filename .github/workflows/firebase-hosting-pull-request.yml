@@ -47,6 +47,8 @@ jobs:
     permissions:
       contents: read
       statuses: write
+    outputs:
+      unchanged: ${{ steps.compare.outputs.unchanged }}
 
     steps:
       - uses: actions/checkout@v7
@@ -74,6 +76,7 @@ jobs:
 
       # Leave the status pending when the outputs differ, which keeps Renovate from automerging
       - name: Compare the outputs
+        id: compare
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -86,6 +89,7 @@ jobs:
               state=success
               description='The built site is unchanged'
               echo 'The built site is unchanged.' >> "$GITHUB_STEP_SUMMARY"
+              echo 'unchanged=true' >> "$GITHUB_OUTPUT"
               ;;
             1)
               state=pending
@@ -116,3 +120,25 @@ jobs:
             -f context=build-output \
             -f description="$description" \
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+  merge_unchanged:
+    needs: [build_and_preview, build_output_diff]
+    if: ${{ needs.build_output_diff.outputs.unchanged == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+
+    steps:
+      # If the merge fails, Renovate automerges the PR on a later run
+      # A push made with GITHUB_TOKEN does not trigger the deploy workflow, so start it here
+      - run: |
+          if gh pr merge "$PR_NUMBER" --squash --match-head-commit "$HEAD_SHA"; then
+            gh workflow run firebase-deploy.yml --ref master
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
