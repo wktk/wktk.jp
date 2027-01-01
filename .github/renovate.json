@@ -15,6 +15,12 @@
   "lockFileMaintenance": {
     "enabled": true
   },
+  "packageRules": [
+    {
+      "matchPackageNames": ["gohugoio/hugo"],
+      "minimumReleaseAge": "3 days"
+    }
+  ],
   "schedule": ["* 8-23 * * *"],
   "extends": [
     "config:recommended",
