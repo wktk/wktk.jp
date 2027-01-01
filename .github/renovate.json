@@ -15,10 +15,7 @@
   "lockFileMaintenance": {
     "enabled": true
   },
-  "schedule": [
-    "after 7am",
-    "before 1pm"
-  ],
+  "schedule": ["* 8-23 * * *"],
   "extends": [
     "config:recommended",
     "group:recommended",
